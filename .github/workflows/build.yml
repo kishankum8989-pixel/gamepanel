@@ -9,6 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o panel2.zip && gradle assembleDebug
+      - run: |
+          z=
+          for f in *.zip; do
+            if unzip -p "$f" app/src/main/java/com/zix/panel/Main.java | grep -q 'Game mode'; then z="$f"; fi
+          done
+          if [ -z "$z" ]; then echo "NAYI ZIP UPLOAD NAHI HUI"; ls; exit 1; fi
+          unzip -o "$z"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: GamePanel2, path: app/build/outputs/apk/debug/app-debug.apk }
