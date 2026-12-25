@@ -9,10 +9,6 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: |
-          unzip -o panel.zip
-          sed -i 's/android:label="[^"]*"/android:label="SAHIL AIMBOT OFFICIAL"/' app/src/main/AndroidManifest.xml
-          sed -i 's/Process pr = (Process)/java.lang.Process pr = (java.lang.Process)/' app/src/main/java/com/zix/panel/Panel.java
-          gradle assembleDebug
+      - run: unzip -o panel2.zip && gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: GamePanel, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: GamePanel2, path: app/build/outputs/apk/debug/app-debug.apk }
