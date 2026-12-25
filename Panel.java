@@ -49,6 +49,17 @@ public class Panel extends Service {
   }
   View root;
 
+  @Override public int onStartCommand(Intent i, int flags, int id) {
+    int mode = i == null ? 2 : i.getIntExtra("mode", 2);
+    if (mode == 1) sh("am kill-all; " + lowRes()); else sh("wm size reset");
+    return START_NOT_STICKY;
+  }
+  String lowRes() {
+    DisplayMetrics d = new DisplayMetrics(); wm.getDefaultDisplay().getRealMetrics(d);
+    int w = Math.min(d.widthPixels, d.heightPixels), h = Math.max(d.widthPixels, d.heightPixels);
+    return "wm size reset; wm size " + (w * 85 / 100) + "x" + (h * 85 / 100);
+  }
+
   WindowManager.LayoutParams params(int flags) {
     return new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, flags, PixelFormat.TRANSLUCENT);
   }
@@ -70,7 +81,7 @@ public class Panel extends Service {
     try {
       Method m = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
       m.setAccessible(true);
-      Process pr = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
+      java.lang.Process pr = (java.lang.Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
       say(pr.waitFor() == 0 ? "Ho gaya" : "Phone ne allow nahi kiya");
     } catch (Exception e) { say("Error: " + e.getMessage()); }
   }
